@@ -1,0 +1,15 @@
+name: Verify changes
+on: pull_request
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check style, package tests and iPhone behavior
+        run: bash scripts/check.sh

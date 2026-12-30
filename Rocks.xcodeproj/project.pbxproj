@@ -1,0 +1,347 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		981EA66D6356BF1DB769CA7B /* RocksCore in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 0F5C6DE62BCCF999E88DF063 /* RocksCore */;
+		};
+		828B437F7252C71A3A719515 /* RocksAPI in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = C7EAFC0B306E10AA9715AD2B /* RocksAPI */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BE0C100B1C87000538879B07 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5F45F5E573E5150C74C46615 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 96DB0E930610F8BC4B609468;
+			remoteInfo = Rocks;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A7CC3B8A0C37B53B755677EB /* Rocks.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Rocks.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EFAC6E3BB3ED4B02B02120EA /* RocksUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = RocksUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7F5380EBFBCD053615400BD5 /* App.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = App.xcconfig;
+			sourceTree = "<group>";
+		};
+		0634C0146493FDD88576D864 /* Project.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Project.xcconfig;
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		82DD84073CFF71CDCE6955DC /* Rocks */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Rocks;
+			sourceTree = "<group>";
+		};
+		3194FD451BE09FA826B0DC26 /* RocksUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RocksUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0C1CD3F2B8B0F42C7C9166D1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				981EA66D6356BF1DB769CA7B /* RocksCore in Frameworks */,
+				828B437F7252C71A3A719515 /* RocksAPI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		74460AB3E0D1E2D549F5469C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7EBF3D09E692F2586D044759 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				7F5380EBFBCD053615400BD5 /* App.xcconfig */,
+				0634C0146493FDD88576D864 /* Project.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		0277C260DD6A02B4BAE4BA6A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A7CC3B8A0C37B53B755677EB /* Rocks.app */,
+				EFAC6E3BB3ED4B02B02120EA /* RocksUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		ECC2B2DD996D5FE86B261EA4 /* Main group */ = {
+			isa = PBXGroup;
+			children = (
+				82DD84073CFF71CDCE6955DC /* Rocks */,
+				3194FD451BE09FA826B0DC26 /* RocksUITests */,
+				7EBF3D09E692F2586D044759 /* Config */,
+				0277C260DD6A02B4BAE4BA6A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		96DB0E930610F8BC4B609468 /* Rocks */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B37D3ED52CD2E995802C4455 /* Rocks configurations */;
+			buildPhases = (
+				ABB03D5E0F56FC8491A70CA3 /* Sources */,
+				0C1CD3F2B8B0F42C7C9166D1 /* Frameworks */,
+				C206260E842D3F82A878A41C /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (
+				82DD84073CFF71CDCE6955DC /* Rocks */,
+			);
+			name = Rocks;
+			packageProductDependencies = (
+				0F5C6DE62BCCF999E88DF063 /* RocksCore */,
+				C7EAFC0B306E10AA9715AD2B /* RocksAPI */,
+			);
+			productName = Rocks;
+			productReference = A7CC3B8A0C37B53B755677EB /* Rocks.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4789F61AEB5B719CD2432811 /* RocksUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 68722868415F2267E074B582 /* RocksUITests configurations */;
+			buildPhases = (
+				474D6E43A34278C0C7E52D5E /* Sources */,
+				74460AB3E0D1E2D549F5469C /* Frameworks */,
+				C42FA92414E25F5647B90773 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				3D96F2B634E4B2E6BECC5479 /* Dependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3194FD451BE09FA826B0DC26 /* RocksUITests */,
+			);
+			name = RocksUITests;
+			packageProductDependencies = ();
+			productName = RocksUITests;
+			productReference = EFAC6E3BB3ED4B02B02120EA /* RocksUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5F45F5E573E5150C74C46615 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					96DB0E930610F8BC4B609468 = { CreatedOnToolsVersion = 26.6; };
+					4789F61AEB5B719CD2432811 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 96DB0E930610F8BC4B609468;
+					};
+				};
+			};
+			buildConfigurationList = 3BF60E95715CE4D7152BCF00 /* Project configurations */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = ECC2B2DD996D5FE86B261EA4 /* Main group */;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E5D1593E95B97022C242F247 /* RocksKit */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0277C260DD6A02B4BAE4BA6A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				96DB0E930610F8BC4B609468 /* Rocks */,
+				4789F61AEB5B719CD2432811 /* RocksUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C206260E842D3F82A878A41C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C42FA92414E25F5647B90773 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		ABB03D5E0F56FC8491A70CA3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		474D6E43A34278C0C7E52D5E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3D96F2B634E4B2E6BECC5479 /* Dependency */ = {
+			isa = PBXTargetDependency;
+			target = 96DB0E930610F8BC4B609468 /* Rocks */;
+			targetProxy = BE0C100B1C87000538879B07 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		61E323AC7D2B15850CBA4608 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7F5380EBFBCD053615400BD5 /* App.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		BE32DB269AE4DD29F562573E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7F5380EBFBCD053615400BD5 /* App.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		1FFF1A3C35EE2F9A451D0E3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evanvonessen.rocks.uitests;
+				TEST_TARGET_NAME = Rocks;
+			};
+			name = Debug;
+		};
+		E325C0BFF808B822C477FCA5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evanvonessen.rocks.uitests;
+				TEST_TARGET_NAME = Rocks;
+			};
+			name = Release;
+		};
+		DBE691B7AD57FB1786ADA973 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0634C0146493FDD88576D864 /* Project.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5867D0878411E62BA0826A78 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0634C0146493FDD88576D864 /* Project.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B37D3ED52CD2E995802C4455 /* Rocks configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				61E323AC7D2B15850CBA4608 /* Debug */,
+				BE32DB269AE4DD29F562573E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		68722868415F2267E074B582 /* RocksUITests configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1FFF1A3C35EE2F9A451D0E3E /* Debug */,
+				E325C0BFF808B822C477FCA5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3BF60E95715CE4D7152BCF00 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBE691B7AD57FB1786ADA973 /* Debug */,
+				5867D0878411E62BA0826A78 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		E5D1593E95B97022C242F247 /* RocksKit */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/RocksKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0F5C6DE62BCCF999E88DF063 /* RocksCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E5D1593E95B97022C242F247 /* RocksKit */;
+			productName = RocksCore;
+		};
+		C7EAFC0B306E10AA9715AD2B /* RocksAPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E5D1593E95B97022C242F247 /* RocksKit */;
+			productName = RocksAPI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5F45F5E573E5150C74C46615 /* Project object */;
+}
