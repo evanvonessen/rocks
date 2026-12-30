@@ -5,6 +5,8 @@
   "maximumBlankLines": 1,
   "multiElementCollectionTrailingCommas": true,
   "rules": {
+    "AllPublicDeclarationsHaveDocumentation": true,
+    "ValidateDocumentationComments": true,
     "NeverUseForceTry": true,
     "NeverForceUnwrap": true,
     "NeverUseImplicitlyUnwrappedOptionals": true,
