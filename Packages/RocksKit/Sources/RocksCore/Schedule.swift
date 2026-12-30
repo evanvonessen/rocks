@@ -2,6 +2,7 @@ import Foundation
 
 /// Decodes a complete catalog before replacing the last usable copy.
 public enum Schedule {
+  /// Rejects duplicate identifiers and returns future shows in chronological order.
   public static func decode(_ data: Data, after date: Date = .now) throws -> [Concert] {
     let decoder = JSONDecoder()
     decoder.dateDecodingStrategy = .iso8601
