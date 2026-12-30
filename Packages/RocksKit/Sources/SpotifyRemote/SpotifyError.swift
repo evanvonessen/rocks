@@ -1,5 +1,6 @@
 import Foundation
 
+/// Failures the listener can act on without exposing Spotify’s raw responses.
 public enum SpotifyError: LocalizedError, Sendable {
   case config
   case callback
@@ -12,6 +13,7 @@ public enum SpotifyError: LocalizedError, Sendable {
   case differentTrack
   case noMatch
 
+  /// A recovery suggestion suitable for display beside the failed control.
   public var errorDescription: String? {
     switch self {
     case .config: "Spotify isn’t configured for this build."

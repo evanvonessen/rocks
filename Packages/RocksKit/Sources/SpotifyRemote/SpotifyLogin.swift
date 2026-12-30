@@ -3,13 +3,16 @@ import Foundation
 
 /// A single authorization attempt whose verifier stays in memory until the callback arrives.
 public struct SpotifyLogin: Sendable {
+  /// The app-specific scheme shared with the registered redirect URI.
   public static let callbackScheme = "com.evanvonessen.rocks.spotify"
+  /// The authorization URL to open in the browser for this attempt.
   public let url: URL
   let verifier: String
   let clientID: String
   let state: String
   static let redirect = "\(callbackScheme)://callback"
 
+  /// Creates fresh state and proof-key material for a single browser session.
   public init(clientID: String, includeLibrary: Bool = false) throws {
     guard clientID.wholeMatch(of: /[A-Za-z0-9]{32}/) != nil else { throw SpotifyError.config }
     self.clientID = clientID

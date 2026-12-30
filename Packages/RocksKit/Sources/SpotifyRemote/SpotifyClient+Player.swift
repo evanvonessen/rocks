@@ -19,6 +19,7 @@ extension SpotifyClient {
     return matches
   }
 
+  /// Returns nil if the device is inactive or another track is playing.
   public func playback(for track: SpotifyTrack) async throws -> SpotifyPlayback? {
     let data = try await request("me/player")
     guard !data.isEmpty else { return nil }
@@ -43,6 +44,7 @@ extension SpotifyClient {
       playing ? "me/player/play" : "me/player/pause", query: current.target, method: "PUT")
   }
 
+  /// Seeks in milliseconds on the verified device, clamped to the current track.
   public func seek(to milliseconds: Int, in track: SpotifyTrack) async throws {
     guard let current = try await playback(for: track) else { throw SpotifyError.differentTrack }
     guard current.canSeek else { throw SpotifyError.restricted }
