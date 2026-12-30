@@ -1,0 +1,313 @@
+[
+  {
+    "id": "sts9-270116",
+    "headliner": "STS9",
+    "openers": [],
+    "startsAt": "2027-01-17T04:00:00Z",
+    "venue": {
+      "name": "The Castro",
+      "city": "San Francisco",
+      "address": "429 Castro Street, San Francisco, CA 94114",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Electronic",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/sts9-270116/"
+  },
+  {
+    "id": "rin-270119",
+    "headliner": "Rin",
+    "openers": [],
+    "startsAt": "2027-01-20T04:00:00Z",
+    "venue": {
+      "name": "The Independent",
+      "city": "San Francisco",
+      "address": "628 Divisadero Street, San Francisco, CA 94117",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Pop",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/rin-270119/"
+  },
+  {
+    "id": "fakemink-261025",
+    "headliner": "fakemink",
+    "openers": [],
+    "startsAt": "2027-01-23T04:00:00Z",
+    "venue": {
+      "name": "Fox Theater",
+      "city": "Oakland",
+      "address": "1807 Telegraph Avenue, Oakland, CA 94612",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Hip-hop",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/fakemink-261025/"
+  },
+  {
+    "id": "tape-b-270123",
+    "headliner": "Tape B",
+    "openers": [
+      "Getter",
+      "Kill the Noise",
+      "Claybrook b2b Dr. Ushūu"
+    ],
+    "startsAt": "2027-01-24T02:30:00Z",
+    "venue": {
+      "name": "Bill Graham Civic Auditorium",
+      "city": "San Francisco",
+      "address": "99 Grove Street, San Francisco, CA 94102",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Electronic",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/tape-b-270123/"
+  },
+  {
+    "id": "portugal-the-man-270123",
+    "headliner": "Portugal. The Man",
+    "openers": [
+      "Anthony Green"
+    ],
+    "startsAt": "2027-01-24T04:00:00Z",
+    "venue": {
+      "name": "The Castro",
+      "city": "San Francisco",
+      "address": "429 Castro Street, San Francisco, CA 94114",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Indie rock",
+    "kind": "concert",
+    "soldOut": true,
+    "ticketURL": "https://apeconcerts.com/events/portugal-the-man-270123/"
+  },
+  {
+    "id": "flo-270124",
+    "headliner": "FLO",
+    "openers": [],
+    "startsAt": "2027-01-25T04:00:00Z",
+    "venue": {
+      "name": "Channel 24",
+      "city": "Sacramento",
+      "address": "1800 24th Street, Sacramento, CA 95816",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "R&B",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/flo-270124/"
+  },
+  {
+    "id": "empress-of-270218",
+    "headliner": "Empress Of",
+    "openers": [],
+    "startsAt": "2027-02-19T04:00:00Z",
+    "venue": {
+      "name": "The Independent",
+      "city": "San Francisco",
+      "address": "628 Divisadero Street, San Francisco, CA 94117",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Synth-pop",
+    "kind": "festival",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/empress-of-270218/"
+  },
+  {
+    "id": "fink-270219",
+    "headliner": "Fink",
+    "openers": [
+      "Maggie Koerner"
+    ],
+    "startsAt": "2027-02-20T05:00:00Z",
+    "venue": {
+      "name": "The Independent",
+      "city": "San Francisco",
+      "address": "628 Divisadero Street, San Francisco, CA 94117",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Folk",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/fink-270219/"
+  },
+  {
+    "id": "la-roux-270220",
+    "headliner": "La Roux",
+    "openers": [
+      "Kyle Dion"
+    ],
+    "startsAt": "2027-02-21T04:00:00Z",
+    "venue": {
+      "name": "The Castro",
+      "city": "San Francisco",
+      "address": "429 Castro Street, San Francisco, CA 94114",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Synth-pop",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/la-roux-270220/"
+  },
+  {
+    "id": "sylvan-esso-270225",
+    "headliner": "Sylvan Esso",
+    "openers": [],
+    "startsAt": "2027-02-26T04:00:00Z",
+    "venue": {
+      "name": "Fox Theater",
+      "city": "Oakland",
+      "address": "1807 Telegraph Avenue, Oakland, CA 94612",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Electronic",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/sylvan-esso-270225/"
+  },
+  {
+    "id": "asaf-avidan-270225",
+    "headliner": "Asaf Avidan",
+    "openers": [],
+    "startsAt": "2027-02-26T04:00:00Z",
+    "venue": {
+      "name": "The Independent",
+      "city": "San Francisco",
+      "address": "628 Divisadero Street, San Francisco, CA 94117",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Folk",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/asaf-avidan-270225/"
+  },
+  {
+    "id": "caroline-rose-270227",
+    "headliner": "Caroline Rose",
+    "openers": [],
+    "startsAt": "2027-02-28T04:00:00Z",
+    "venue": {
+      "name": "The Castro",
+      "city": "San Francisco",
+      "address": "429 Castro Street, San Francisco, CA 94114",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Indie rock",
+    "kind": "festival",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/caroline-rose-270227/"
+  },
+  {
+    "id": "valley-270301",
+    "headliner": "Valley",
+    "openers": [
+      "Moody Joody"
+    ],
+    "startsAt": "2027-03-02T04:00:00Z",
+    "venue": {
+      "name": "The Independent",
+      "city": "San Francisco",
+      "address": "628 Divisadero Street, San Francisco, CA 94117",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Indie pop",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/valley-270301/"
+  },
+  {
+    "id": "2hollis-270306",
+    "headliner": "2hollis",
+    "openers": [
+      "lucy bedroque",
+      "Conceal"
+    ],
+    "startsAt": "2027-03-07T04:00:00Z",
+    "venue": {
+      "name": "Bill Graham Civic Auditorium",
+      "city": "San Francisco",
+      "address": "99 Grove Street, San Francisco, CA 94102",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Electronic",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/2hollis-270306/"
+  },
+  {
+    "id": "cavetown-270512",
+    "headliner": "Cavetown",
+    "openers": [
+      "Dev Lemons"
+    ],
+    "startsAt": "2027-05-13T03:00:00Z",
+    "venue": {
+      "name": "Channel 24",
+      "city": "Sacramento",
+      "address": "1800 24th Street, Sacramento, CA 95816",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Indie pop",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/cavetown-270512/"
+  },
+  {
+    "id": "tori-kelly-270518",
+    "headliner": "Tori Kelly",
+    "openers": [
+      "HILLARI"
+    ],
+    "startsAt": "2027-05-19T03:00:00Z",
+    "venue": {
+      "name": "Channel 24",
+      "city": "Sacramento",
+      "address": "1800 24th Street, Sacramento, CA 95816",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "R&B",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/tori-kelly-270518/"
+  },
+  {
+    "id": "two-door-cinema-club-270519",
+    "headliner": "Two Door Cinema Club",
+    "openers": [
+      "Friendly Fires"
+    ],
+    "startsAt": "2027-05-20T03:00:00Z",
+    "venue": {
+      "name": "Channel 24",
+      "city": "Sacramento",
+      "address": "1800 24th Street, Sacramento, CA 95816",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Indie rock",
+    "kind": "concert",
+    "soldOut": true,
+    "ticketURL": "https://apeconcerts.com/events/two-door-cinema-club-270519/"
+  },
+  {
+    "id": "two-door-cinema-club-270520",
+    "headliner": "Two Door Cinema Club",
+    "openers": [
+      "Friendly Fires"
+    ],
+    "startsAt": "2027-05-21T03:00:00Z",
+    "venue": {
+      "name": "Fox Theater",
+      "city": "Oakland",
+      "address": "1807 Telegraph Avenue, Oakland, CA 94612",
+      "timeZone": "America/Los_Angeles"
+    },
+    "genre": "Indie rock",
+    "kind": "concert",
+    "soldOut": false,
+    "ticketURL": "https://apeconcerts.com/events/two-door-cinema-club-270520/"
+  }
+]
