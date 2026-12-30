@@ -9,8 +9,12 @@ struct PostCard: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
-      Label("@\(post.author)", systemImage: "arrow.2.squarepath")
-        .font(.subheadline.bold()).foregroundStyle(Palette.quiet)
+      HStack {
+        Label("@\(post.author)", systemImage: "arrow.2.squarepath")
+          .font(.subheadline.bold()).foregroundStyle(Palette.quiet)
+        Spacer()
+        if post.author != viewer { SafetyMenu(handle: post.author) }
+      }
       ConcertRow(show: show)
       if post.author == viewer {
         if !post.companions.isEmpty {
