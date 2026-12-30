@@ -2,6 +2,18 @@ import Foundation
 import RocksAPI
 
 enum AppConfiguration {
+  static var spotifyClientID: String? {
+    #if DEBUG && targetEnvironment(simulator)
+      let environment = ProcessInfo.processInfo.environment
+      if environment["ROCKS_TEST_LIBRARY"] != nil {
+        return environment["ROCKS_TEST_SPOTIFY"] == "1" ? String(repeating: "a", count: 32) : nil
+      }
+    #endif
+    let value = Bundle.main.object(forInfoDictionaryKey: "SpotifyClientID") as? String
+    guard let value, value.wholeMatch(of: /[a-zA-Z0-9]{32}/) != nil else { return nil }
+    return value
+  }
+
   static var service: ServiceOrigin? {
     #if DEBUG && targetEnvironment(simulator)
       let environment = ProcessInfo.processInfo.environment
