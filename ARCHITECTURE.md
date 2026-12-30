@@ -9,7 +9,8 @@ A web client can use the same contract.
 | Target | Responsibility | May depend on |
 | --- | --- | --- |
 | RocksCore | Values and rules shared across features | Foundation |
-| RocksAPI | HTTP requests, responses and service errors | RocksCore, Foundation |
+| Transport | Ephemeral requests and redirect policy | Foundation |
+| RocksAPI | HTTP requests, responses and service errors | RocksCore, Transport, Foundation |
 | Rocks | SwiftUI screens, navigation, secure storage and playback | RocksCore, RocksAPI, system frameworks |
 | RocksUITests | User-visible behavior | XCTest |
 

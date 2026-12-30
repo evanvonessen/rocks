@@ -9,7 +9,8 @@ IMPORT = re.compile(
 )
 ALLOWED = {
     "Packages/RocksKit/Sources/RocksCore": {"Foundation"},
-    "Packages/RocksKit/Sources/RocksAPI": {"Foundation", "RocksCore"},
+    "Packages/RocksKit/Sources/RocksAPI": {"Foundation", "RocksCore", "Transport"},
+    "Packages/RocksKit/Sources/Transport": {"Foundation"},
     "Rocks/Features": {"SwiftUI", "RocksCore", "Foundation"},
 }
 

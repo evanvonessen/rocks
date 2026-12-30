@@ -10,7 +10,8 @@ let package = Package(
   ],
   targets: [
     .target(name: "RocksCore"),
-    .target(name: "RocksAPI", dependencies: ["RocksCore"]),
+    .target(name: "Transport"),
+    .target(name: "RocksAPI", dependencies: ["RocksCore", "Transport"]),
     .testTarget(name: "RocksKitTests", dependencies: ["RocksCore", "RocksAPI"]),
   ]
 )

@@ -1,5 +1,6 @@
 import Foundation
 import RocksCore
+import Transport
 
 /// A client for the versioned Rocks API with no cookie or disk cache.
 public struct RocksClient: Sendable {
@@ -7,12 +8,8 @@ public struct RocksClient: Sendable {
   private let send: @Sendable (URLRequest) async throws -> (Data, URLResponse)
 
   public init(origin: ServiceOrigin) {
-    let configuration = URLSessionConfiguration.ephemeral
-    configuration.httpShouldSetCookies = false
-    configuration.urlCache = nil
-    configuration.timeoutIntervalForRequest = 12
-    let session = URLSession(configuration: configuration)
-    self.init(origin: origin) { try await session.data(for: $0, delegate: RejectRedirects()) }
+    let transport = PrivateTransport()
+    self.init(origin: origin, send: transport.send)
   }
 
   init(
