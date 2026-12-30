@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ArtistCard: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(SpotifyStore.self) private var spotify
   @GestureState private var drag: CGFloat = 0
   @State private var exit: CGFloat = 0
   let show: Concert
@@ -28,7 +29,7 @@ struct ArtistCard: View {
   private var card: some View {
     VStack(alignment: .leading, spacing: 0) {
       PosterArt(artist: show.headliner)
-        .aspectRatio(1.35, contentMode: .fit)
+        .aspectRatio(spotify.connected ? 1.95 : 1.35, contentMode: .fit)
         .frame(maxWidth: .infinity)
       VStack(alignment: .leading, spacing: 6) {
         Text(show.genre.uppercased()).font(.caption.bold()).tracking(1)
