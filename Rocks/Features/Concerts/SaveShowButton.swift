@@ -12,6 +12,7 @@ struct SaveShowButton: View {
     } label: {
       Image(systemName: saved ? "bookmark.fill" : "bookmark")
         .font(.body.weight(.semibold))
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .foregroundStyle(saved ? Palette.lime : .white)
         .frame(width: 44, height: 44)
         .contentShape(.rect)

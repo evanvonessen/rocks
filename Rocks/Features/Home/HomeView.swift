@@ -3,14 +3,15 @@ import SwiftUI
 
 struct HomeView: View {
   @Environment(ShowLibrary.self) private var library
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   var body: some View {
     NavigationStack {
       ScrollView {
         LazyVStack(alignment: .leading, spacing: 0) {
-          HStack {
+          header {
             RocksLogo()
-            Spacer()
+              .frame(maxWidth: .infinity, alignment: .leading)
             AreaButton()
           }
           .padding(.vertical, 12)
@@ -42,5 +43,11 @@ struct HomeView: View {
       .background(Palette.ink)
       .toolbar(.hidden, for: .navigationBar)
     }
+  }
+
+  private var header: AnyLayout {
+    typeSize.isAccessibilitySize
+      ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+      : AnyLayout(HStackLayout())
   }
 }
