@@ -5,8 +5,20 @@ struct GuestLibrary {
   private let defaults: UserDefaults
   private let key = "guest.preferences"
 
-  init(defaults: UserDefaults = .standard) {
-    self.defaults = defaults
+  private let referenceDate: Date
+
+  init() {
+    #if DEBUG
+      if let run = ProcessInfo.processInfo.environment["ROCKS_TEST_LIBRARY"],
+        let suite = UserDefaults(suiteName: "tests." + run)
+      {
+        defaults = suite
+        referenceDate = .distantPast
+        return
+      }
+    #endif
+    defaults = .standard
+    referenceDate = .now
   }
 
   func load() -> Preferences {
@@ -22,6 +34,6 @@ struct GuestLibrary {
     guard let file = Bundle.main.url(forResource: "Schedule", withExtension: "json") else {
       throw CocoaError(.fileNoSuchFile)
     }
-    return try Schedule.decode(Data(contentsOf: file))
+    return try Schedule.decode(Data(contentsOf: file), after: referenceDate)
   }
 }
