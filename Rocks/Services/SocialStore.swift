@@ -41,9 +41,22 @@ final class SocialStore {
     }
   }
 
-  private func update(_ change: (RocksClient, RocksSession) async throws -> Void) async {
+  func block(_ handle: String, enabled: Bool) async {
+    await update { client, session in
+      try await client.block(handle, enabled: enabled, session: session)
+    }
+  }
+
+  func report(_ handle: String, reason: ReportReason) async -> Bool {
+    await update { client, session in
+      try await client.report(handle, reason: reason, session: session)
+    }
+  }
+
+  @discardableResult
+  private func update(_ change: (RocksClient, RocksSession) async throws -> Void) async -> Bool {
     guard let account, let client = account.client, let session = account.session, !busy else {
-      return
+      return false
     }
     busy = true
     error = nil
@@ -53,15 +66,18 @@ final class SocialStore {
     do {
       try await change(client, session)
       let latest = try await client.activity(session)
-      if session.token == account.session?.token { activity = latest }
+      guard session.token == account.session?.token else { return false }
+      activity = latest
+      return true
     } catch {
-      guard session.token == account.session?.token, !Task.isCancelled else { return }
+      guard session.token == account.session?.token, !Task.isCancelled else { return false }
       if let rejection = error as? ServiceError {
         if rejection.status == 401 { account.forget() }
         self.error = rejection.errorDescription
       } else {
         self.error = "Couldn’t refresh friend activity. Pull down to try again."
       }
+      return false
     }
   }
 }
