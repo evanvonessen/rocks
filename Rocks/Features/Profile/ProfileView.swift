@@ -4,15 +4,13 @@ import SwiftUI
 struct ProfileView: View {
   @Environment(ShowLibrary.self) private var library
 
+  @State private var showingLogin = false
+  @State private var showingDeletion = false
+
   var body: some View {
     NavigationStack {
       List {
-        Section {
-          Label("On this iPhone", systemImage: "iphone")
-            .font(.headline)
-        } footer: {
-          Text("Your choices and saved shows stay on this device.")
-        }
+        AccountSection(showingLogin: $showingLogin, showingDeletion: $showingDeletion)
 
         Section("Your music") {
           artistList(liked: true)
@@ -31,6 +29,8 @@ struct ProfileView: View {
       .scrollContentBackground(.hidden)
       .background(Palette.ink)
       .navigationTitle("Profile")
+      .sheet(isPresented: $showingLogin) { AccountForm() }
+      .sheet(isPresented: $showingDeletion) { DeleteAccountView() }
     }
   }
 
