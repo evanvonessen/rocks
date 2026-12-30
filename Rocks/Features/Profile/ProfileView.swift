@@ -15,7 +15,7 @@ struct ProfileView: View {
       List {
         AccountSection(showingLogin: $showingLogin, showingDeletion: $showingDeletion)
 
-        if account.session != nil {
+        if let session = account.session {
           Section {
             NavigationLink {
               FriendsView()
@@ -24,6 +24,8 @@ struct ProfileView: View {
             }
             .badge(social.activity?.incoming.count ?? 0)
           }
+          ActivitySection(handle: session.handle)
+            .id(session.handle)
         }
 
         Section("Your music") {
