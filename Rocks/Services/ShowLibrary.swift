@@ -16,6 +16,7 @@ final class ShowLibrary {
   var notice: String?
   var selected: Concert?
   var choosingAreas = false
+  var choosingArtists = false
 
   init(guest: GuestLibrary = GuestLibrary()) {
     self.guest = guest
@@ -38,6 +39,8 @@ final class ShowLibrary {
   func connect(_ account: AccountStore) async {
     self.account = account
     selected = nil
+    choosingArtists = false
+    choosingAreas = false
     version = nil
     personal = nil
     preferences = account.session == nil ? guest.load() : Preferences()

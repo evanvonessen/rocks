@@ -9,6 +9,7 @@ struct ProfilePreferences: View {
       if spotify.client != nil {
         NavigationLink("Spotify") { SpotifySettings() }
       }
+      Button("Pick artists") { library.choosingArtists = true }
       artistList(liked: true)
       artistList(liked: false)
     }

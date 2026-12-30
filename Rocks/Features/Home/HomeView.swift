@@ -16,7 +16,7 @@ struct HomeView: View {
           .padding(.vertical, 12)
           if let show = library.lineup.recommended.first {
             FeaturedShow(show: show)
-            if library.preferences.areas.isEmpty { chooseCities }
+            DiscoveryPrompts()
             let more = library.lineup.recommended.dropFirst()
             if !more.isEmpty {
               Text("More for you")
@@ -42,24 +42,5 @@ struct HomeView: View {
       .background(Palette.ink)
       .toolbar(.hidden, for: .navigationBar)
     }
-  }
-
-  private var chooseCities: some View {
-    Button {
-      library.choosingAreas = true
-    } label: {
-      HStack(spacing: 12) {
-        Image(systemName: "mappin.and.ellipse")
-          .foregroundStyle(Palette.lime)
-        Text("Where do you go to shows?")
-          .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-        Spacer()
-        Image(systemName: "chevron.right").font(.caption).foregroundStyle(Palette.quiet)
-      }
-      .padding(.horizontal, 14)
-      .frame(minHeight: 52)
-      .overlay(RoundedRectangle(cornerRadius: 14).stroke(.white.opacity(0.18)))
-    }
-    .padding(.top, 14)
   }
 }

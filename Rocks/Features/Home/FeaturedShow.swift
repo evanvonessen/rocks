@@ -20,6 +20,8 @@ struct FeaturedShow: View {
         .clipShape(.rect(cornerRadius: 22))
       }
       .buttonStyle(.plain)
+      .accessibilityIdentifier("featured-show")
+      .accessibilityValue(show.headliner)
       SaveShowButton(show: show)
         .background(.black.opacity(0.72), in: .circle)
         .padding(14)

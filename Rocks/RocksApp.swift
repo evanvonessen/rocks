@@ -1,3 +1,4 @@
+import RocksCore
 import SwiftUI
 
 @main
@@ -15,6 +16,10 @@ struct RocksApp: App {
         .disabled(library.saving)
         .sheet(item: $library.selected) { ConcertDetails(show: $0) }
         .sheet(isPresented: $library.choosingAreas) { AreaPicker() }
+        .sheet(isPresented: $library.choosingArtists) {
+          ArtistPicker(
+            selection: ArtistSelection(shows: library.concerts, preferences: library.preferences))
+        }
         .alert(
           "Rocks",
           isPresented: Binding(
