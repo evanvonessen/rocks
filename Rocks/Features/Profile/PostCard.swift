@@ -29,7 +29,7 @@ struct PostCard: View {
           Task { await social.attend(post, joining: !joining) }
         } label: {
           Label(
-            joining ? "Count me out" : "I’d go with you",
+            joining ? "You’re in" : "I’d go with you",
             systemImage: joining ? "checkmark.circle.fill" : "person.2"
           )
           .frame(maxWidth: .infinity, minHeight: 36)
@@ -37,7 +37,7 @@ struct PostCard: View {
         .buttonStyle(.bordered)
         .disabled(social.busy)
         if joining {
-          Text("You told @\(post.author) you’d go.").font(.footnote)
+          Text("You told @\(post.author) you’d go. Tap again to undo.").font(.footnote)
             .foregroundStyle(Palette.quiet)
         }
       }

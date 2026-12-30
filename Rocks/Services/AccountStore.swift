@@ -34,6 +34,7 @@ final class AccountStore {
       try? await client.signOut(result)
       throw error
     }
+    error = nil
     session = result
   }
 
