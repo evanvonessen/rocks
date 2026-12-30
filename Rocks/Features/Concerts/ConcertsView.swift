@@ -28,6 +28,7 @@ struct ConcertsView: View {
         }
         .padding(.horizontal, 18)
       }
+      .refreshable { await library.refresh() }
       .scrollDismissesKeyboard(.immediately)
       .background(Palette.ink)
       .navigationTitle("Concerts")

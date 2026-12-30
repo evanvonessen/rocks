@@ -38,6 +38,7 @@ struct HomeView: View {
         .padding(.horizontal, 18)
         .padding(.bottom, 20)
       }
+      .refreshable { await library.refresh() }
       .background(Palette.ink)
       .toolbar(.hidden, for: .navigationBar)
     }

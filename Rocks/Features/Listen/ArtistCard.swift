@@ -99,6 +99,7 @@ struct ArtistCard: View {
     withAnimation(.easeOut(duration: 0.19)) {
       exit = like ? 640 : -640
     } completion: {
+      exit = 0
       decide(like)
     }
   }

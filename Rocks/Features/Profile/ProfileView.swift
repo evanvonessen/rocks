@@ -7,12 +7,7 @@ struct ProfileView: View {
   var body: some View {
     NavigationStack {
       List {
-        Section {
-          Label("On this iPhone", systemImage: "iphone")
-            .font(.headline)
-        } footer: {
-          Text("Your choices and saved shows stay on this device.")
-        }
+        AccountSection()
 
         Section("Your music") {
           artistList(liked: true)
