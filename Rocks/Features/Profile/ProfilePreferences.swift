@@ -20,6 +20,7 @@ struct ProfilePreferences: View {
         LabeledContent("Concert areas", value: areas)
       }
       .foregroundStyle(.white)
+      NavigationLink("Your data") { DataUseView() }
     }
   }
 
