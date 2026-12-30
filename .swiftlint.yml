@@ -9,11 +9,14 @@ only_rules:
   - duplicate_imports
   - empty_count
   - file_length
+  - file_name
   - force_cast
   - force_try
   - force_unwrapping
   - function_body_length
   - function_parameter_count
+  - identifier_name
+  - line_length
   - implicit_getter
   - legacy_constructor
   - nesting
@@ -36,6 +39,20 @@ only_rules:
   - unused_setter_value
   - valid_ibinspectable
   - weak_delegate
+identifier_name:
+  min_length:
+    warning: 2
+    error: 2
+  max_length:
+    warning: 55
+    error: 70
+  excluded: [x, y]
+line_length:
+  warning: 100
+  error: 100
+  ignores_urls: true
+file_name:
+  severity: error
 file_length:
   warning: 250
   error: 400
@@ -57,4 +74,15 @@ custom_rules:
     name: Unchecked sendability
     regex: '@unchecked\s+Sendable'
     message: Use an actor or an immutable value across concurrency boundaries.
+    severity: error
+  feature_io:
+    name: Feature I/O
+    included: '.*Rocks/Features/.*\.swift'
+    regex: '\b(URLSession|URLRequest|FileManager|UserDefaults|KeychainItem|RocksClient|SpotifyClient|AppStorage)\b'
+    match_kinds:
+      - identifier
+      - typeidentifier
+      - attribute.builtin
+      - attribute.id
+    message: Route network and storage access through a service.
     severity: error
