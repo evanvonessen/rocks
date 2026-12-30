@@ -7,6 +7,7 @@ extension RocksClient {
     let preferences: Preferences
   }
 
+  /// Fetches a consistent snapshot and rejects references to missing or duplicate shows.
   public func feed(_ session: RocksSession) async throws -> Feed {
     let data = try await request("GET", "feed", session: session)
     return try decodeFeed(data)

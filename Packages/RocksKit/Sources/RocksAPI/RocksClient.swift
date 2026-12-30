@@ -7,6 +7,7 @@ public struct RocksClient: Sendable {
   private let baseURL: URL
   private let send: @Sendable (URLRequest) async throws -> (Data, URLResponse)
 
+  /// Routes requests to the versioned API at the supplied origin.
   public init(origin: ServiceOrigin) {
     let transport = PrivateTransport()
     self.init(origin: origin, send: transport.send)
@@ -41,11 +42,13 @@ public struct RocksClient: Sendable {
     return data
   }
 
+  /// Fetches the public calendar without sending account credentials.
   public func concerts() async throws -> [Concert] {
     let data = try await request("GET", "concerts")
     return try Schedule.decode(data)
   }
 
+  /// Creates an account when `registering` is true and returns a new session either way.
   public func signIn(handle: String, password: String, registering: Bool) async throws
     -> RocksSession
   {
@@ -54,10 +57,12 @@ public struct RocksClient: Sendable {
     return try JSONDecoder().decode(RocksSession.self, from: data)
   }
 
+  /// Revokes only the supplied session, leaving other signed-in devices alone.
   public func signOut(_ session: RocksSession) async throws {
     _ = try await request("DELETE", "sessions/current", session: session)
   }
 
+  /// Verifies the password before permanently removing the account and its sessions.
   public func delete(_ session: RocksSession, password: String) async throws {
     let body = try JSONEncoder().encode(["password": password])
     _ = try await request("DELETE", "me", session: session, body: body)
