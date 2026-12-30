@@ -6,7 +6,7 @@ struct RocksApp: App {
 
   var body: some Scene {
     WindowGroup {
-      ConcertsView()
+      RootTabs()
         .sheet(item: $library.selected) { ConcertDetails(show: $0) }
         .sheet(isPresented: $library.choosingAreas) { AreaPicker() }
         .alert(

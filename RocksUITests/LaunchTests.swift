@@ -6,6 +6,8 @@ final class LaunchTests: XCTestCase {
     let app = XCUIApplication()
     app.launchEnvironment["ROCKS_TEST_LIBRARY"] = UUID().uuidString
     app.launch()
+    XCTAssertTrue(app.tabBars.buttons["Concerts"].waitForExistence(timeout: 15))
+    app.tabBars.buttons["Concerts"].tap()
     XCTAssertTrue(app.navigationBars["Concerts"].waitForExistence(timeout: 12))
     app.buttons["Show details for STS9"].tap()
     let address = app.buttons["Copy address"]
@@ -17,6 +19,8 @@ final class LaunchTests: XCTestCase {
     app.buttons["Close"].tap()
     app.terminate()
     app.launch()
+    XCTAssertTrue(app.tabBars.buttons["Concerts"].waitForExistence(timeout: 15))
+    app.tabBars.buttons["Concerts"].tap()
     XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 10))
     app.buttons["Saved"].tap()
     XCTAssertTrue(app.buttons["Unsave STS9"].waitForExistence(timeout: 4))
@@ -27,6 +31,8 @@ final class LaunchTests: XCTestCase {
     let app = XCUIApplication()
     app.launchEnvironment["ROCKS_TEST_LIBRARY"] = UUID().uuidString
     app.launch()
+    XCTAssertTrue(app.tabBars.buttons["Concerts"].waitForExistence(timeout: 15))
+    app.tabBars.buttons["Concerts"].tap()
     XCTAssertTrue(app.buttons["Concert areas"].waitForExistence(timeout: 12))
     app.buttons["Concert areas"].tap()
     app.buttons["Oakland"].tap()

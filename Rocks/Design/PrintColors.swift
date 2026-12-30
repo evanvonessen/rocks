@@ -8,7 +8,7 @@ struct PrintColors {
 
   init(artist: String) {
     let index = artist.utf8.reduce(31) { ($0 &* 33) &+ Int($1) } & Int.max
-    plate = (index / 127) % 4
+    plate = (index / 307) % 4
     let inks: [(Color, Color)] = [
       (Palette.lime, Color(red: 0.07, green: 0.21, blue: 0.13)),
       (Color(red: 0.97, green: 0.49, blue: 0.68), Color(red: 0.4, green: 0.05, blue: 0.2)),

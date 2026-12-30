@@ -30,6 +30,12 @@ final class ShowLibrary {
 
   var saved: [Concert] { concerts.filter { preferences.savedShows.contains($0.id) } }
 
+  var lineup: Lineup { .local(concerts, preferences: preferences) }
+
+  func decide(_ artist: String, like: Bool?) {
+    update { $0.decide(on: artist, like: like) }
+  }
+
   func update(_ edit: (inout Preferences) -> Void) {
     var next = preferences
     edit(&next)
