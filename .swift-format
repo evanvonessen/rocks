@@ -5,7 +5,7 @@
   "maximumBlankLines": 1,
   "multiElementCollectionTrailingCommas": true,
   "rules": {
-    "NeverForceTry": true,
+    "NeverUseForceTry": true,
     "NeverForceUnwrap": true,
     "NeverUseImplicitlyUnwrappedOptionals": true,
     "BeginDocumentationCommentWithOneLineSummary": true
