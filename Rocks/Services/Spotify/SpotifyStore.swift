@@ -19,6 +19,14 @@ final class SpotifyStore {
     if client != nil { disconnect() }
     client = nil
     self.authorize = authorize
+    #if DEBUG && targetEnvironment(simulator)
+      let environment = ProcessInfo.processInfo.environment
+      if environment["ROCKS_TEST_LIBRARY"] != nil && environment["ROCKS_TEST_SPOTIFY"] == "player" {
+        client = SpotifyClient.preview()
+        sync()
+        return
+      }
+    #endif
     guard let id = AppConfiguration.spotifyClientID else { return }
     let user = handle.map { "member.\($0)" } ?? "guest"
     let key = KeychainItem(account: "spotify.\(id).\(user)")
