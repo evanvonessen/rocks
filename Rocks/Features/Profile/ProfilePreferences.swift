@@ -1,10 +1,14 @@
 import SwiftUI
 
 struct ProfilePreferences: View {
+  @Environment(SpotifyStore.self) private var spotify
   @Environment(ShowLibrary.self) private var library
 
   var body: some View {
     Section("Your music") {
+      if spotify.client != nil {
+        NavigationLink("Spotify") { SpotifySettings() }
+      }
       artistList(liked: true)
       artistList(liked: false)
     }

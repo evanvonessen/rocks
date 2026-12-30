@@ -14,6 +14,10 @@
 			isa = PBXBuildFile;
 			productRef = C7EAFC0B306E10AA9715AD2B /* RocksAPI */;
 		};
+		2538FC4B70C04E01A943ACB8 /* SpotifyRemote in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 7CCE0366063B4FEE8A59B12E /* SpotifyRemote */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -75,6 +79,7 @@
 			files = (
 				981EA66D6356BF1DB769CA7B /* RocksCore in Frameworks */,
 				828B437F7252C71A3A719515 /* RocksAPI in Frameworks */,
+				2538FC4B70C04E01A943ACB8 /* SpotifyRemote in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -135,6 +140,7 @@
 			packageProductDependencies = (
 				0F5C6DE62BCCF999E88DF063 /* RocksCore */,
 				C7EAFC0B306E10AA9715AD2B /* RocksAPI */,
+				7CCE0366063B4FEE8A59B12E /* SpotifyRemote */,
 			);
 			productName = Rocks;
 			productReference = A7CC3B8A0C37B53B755677EB /* Rocks.app */;
@@ -340,6 +346,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E5D1593E95B97022C242F247 /* RocksKit */;
 			productName = RocksAPI;
+		};
+		7CCE0366063B4FEE8A59B12E /* SpotifyRemote */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E5D1593E95B97022C242F247 /* RocksKit */;
+			productName = SpotifyRemote;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

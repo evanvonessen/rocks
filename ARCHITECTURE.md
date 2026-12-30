@@ -9,8 +9,10 @@ A web client can use the same contract.
 | Target | Responsibility | May depend on |
 | --- | --- | --- |
 | RocksCore | Values and rules shared across features | Foundation |
-| RocksAPI | HTTP requests, responses and service errors | RocksCore, Foundation |
-| Rocks | SwiftUI screens, navigation, secure storage and playback | RocksCore, RocksAPI, system frameworks |
+| Transport | Ephemeral requests and redirect policy | Foundation |
+| RocksAPI | HTTP requests, responses and service errors | RocksCore, Transport, Foundation |
+| SpotifyRemote | Spotify authorization and remote controls | Transport, CryptoKit, Foundation |
+| Rocks | SwiftUI screens, navigation and secure storage | RocksCore, RocksAPI, SpotifyRemote, system frameworks |
 | RocksUITests | User-visible behavior | XCTest |
 
 Feature views receive state and send actions. Keep transport and platform services out of

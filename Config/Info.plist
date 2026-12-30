@@ -4,5 +4,18 @@
 <dict>
   <key>RocksOrigin</key>
   <string>$(ROCKS_ORIGIN)</string>
+  <key>SpotifyClientID</key>
+  <string>$(SPOTIFY_CLIENT_ID)</string>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleURLName</key>
+      <string>Spotify sign-in</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>com.evanvonessen.rocks.spotify</string>
+      </array>
+    </dict>
+  </array>
 </dict>
 </plist>

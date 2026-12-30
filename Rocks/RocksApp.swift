@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct RocksApp: App {
+  @State private var spotify = SpotifyStore()
   @State private var account = AccountStore()
   @State private var library = ShowLibrary()
   @State private var social = SocialStore()
@@ -27,6 +28,7 @@ struct RocksApp: App {
         }
         .environment(library)
         .environment(account)
+        .environment(spotify)
         .environment(social)
         .preferredColorScheme(.dark)
         .tint(Palette.lime)

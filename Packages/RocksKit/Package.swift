@@ -7,10 +7,13 @@ let package = Package(
   products: [
     .library(name: "RocksCore", targets: ["RocksCore"]),
     .library(name: "RocksAPI", targets: ["RocksAPI"]),
+    .library(name: "SpotifyRemote", targets: ["SpotifyRemote"]),
   ],
   targets: [
     .target(name: "RocksCore"),
-    .target(name: "RocksAPI", dependencies: ["RocksCore"]),
-    .testTarget(name: "RocksKitTests", dependencies: ["RocksCore", "RocksAPI"]),
+    .target(name: "Transport"),
+    .target(name: "RocksAPI", dependencies: ["RocksCore", "Transport"]),
+    .target(name: "SpotifyRemote", dependencies: ["Transport"]),
+    .testTarget(name: "RocksKitTests", dependencies: ["RocksCore", "RocksAPI", "SpotifyRemote"]),
   ]
 )
