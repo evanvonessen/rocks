@@ -11,6 +11,7 @@ ALLOWED = {
     "Packages/RocksKit/Sources/RocksCore": {"Foundation"},
     "Packages/RocksKit/Sources/RocksAPI": {"Foundation", "RocksCore", "Transport"},
     "Packages/RocksKit/Sources/Transport": {"Foundation"},
+    "Packages/RocksKit/Sources/SpotifyRemote": {"CryptoKit", "Foundation", "Transport"},
     "Rocks/Features": {"SwiftUI", "RocksCore", "Foundation"},
 }
 
