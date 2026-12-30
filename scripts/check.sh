@@ -9,4 +9,4 @@ device=${SIMULATOR_ID:-$(xcrun simctl list devices available -j | python3 script
 xcodebuild test -project Rocks.xcodeproj -scheme Rocks \
   -destination "platform=iOS Simulator,id=$device" \
   -derivedDataPath "$PWD/.build/DerivedData" \
-  -parallel-testing-enabled NO -quiet
+  -parallel-testing-enabled NO

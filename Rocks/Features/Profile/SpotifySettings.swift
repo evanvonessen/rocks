@@ -32,7 +32,10 @@ struct SpotifySettings: View {
           Button("Disconnect Spotify", role: .destructive) { spotify.disconnect() }
         } footer: {
           Text(
-            "Disconnecting removes Spotify access from this iPhone. You can also revoke access in Spotify."
+            """
+            Disconnecting removes Spotify access from this iPhone. You can also revoke access in \
+            Spotify.
+            """
           )
         }
       } else {
@@ -41,6 +44,7 @@ struct SpotifySettings: View {
         }
         .disabled(spotify.connecting)
       }
+      NavigationLink("Your data") { DataUseView() }
       if let settings = URL(string: "https://www.spotify.com/account/apps/") {
         Link("Manage access on Spotify", destination: settings)
       }

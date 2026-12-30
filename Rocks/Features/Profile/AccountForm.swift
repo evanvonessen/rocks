@@ -26,7 +26,10 @@ struct AccountForm: View {
         } footer: {
           if create {
             Text(
-              "Choose 3–24 letters, numbers or underscores and a password of 12–128 characters. Friends can find you by your handle."
+              """
+              Choose 3–24 letters, numbers or underscores and a password of 12–128 characters. \
+              Friends can find you by your handle.
+              """
             )
           }
         }
@@ -41,6 +44,7 @@ struct AccountForm: View {
         } footer: {
           Text("Your account has its own preferences. Guest choices stay on this device.")
         }
+        NavigationLink("Your data") { DataUseView() }
       }
       .navigationTitle("Rocks account")
       .navigationBarTitleDisplayMode(.inline)
