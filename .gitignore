@@ -1,0 +1,22 @@
+# Xcode
+*.xcuserstate
+xcuserdata/
+DerivedData/
+*.xcresult/
+*.xcarchive/
+*.ipa
+
+# Build output
+.build/
+.swiftpm/
+.cache/
+.DS_Store
+
+# Local signing and service settings
+Local.xcconfig
+.env
+.env.*
+*.p8
+*.p12
+*.pem
+*.mobileprovision
