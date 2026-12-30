@@ -27,6 +27,17 @@ extension RocksClient {
       joining ? "PUT" : "DELETE", "posts/\(person)/\(show)/attendance", session: session)
   }
 
+  public func block(_ handle: String, enabled: Bool, session: RocksSession) async throws {
+    let person = try pathComponent(handle.lowercased())
+    _ = try await request(enabled ? "PUT" : "DELETE", "blocks/\(person)", session: session)
+  }
+
+  public func report(_ handle: String, reason: ReportReason, session: RocksSession) async throws {
+    let person = try pathComponent(handle.lowercased())
+    let body = try JSONEncoder().encode(["reason": reason])
+    _ = try await request("POST", "reports/\(person)", session: session, body: body)
+  }
+
   private func pathComponent(_ value: String) throws -> String {
     guard value.wholeMatch(of: /[a-zA-Z0-9_-]{1,96}/) != nil else {
       throw URLError(.badURL)

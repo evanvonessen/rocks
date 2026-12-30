@@ -23,6 +23,18 @@ struct FriendsView: View {
               Text("@\(person)")
               Spacer()
               Button("Remove", role: .destructive) { removing = person }
+              SafetyMenu(handle: person)
+            }
+          }
+        }
+        if let blocked = activity.blocked, !blocked.isEmpty {
+          Section("Blocked") {
+            ForEach(blocked, id: \.self) { person in
+              HStack {
+                Text("@\(person)")
+                Spacer()
+                Button("Unblock") { Task { await social.block(person, enabled: false) } }
+              }
             }
           }
         }
@@ -75,16 +87,7 @@ struct FriendsView: View {
     if !activity.incoming.isEmpty {
       Section("Requests") {
         ForEach(activity.incoming, id: \.self) { person in
-          VStack(alignment: .leading, spacing: 12) {
-            Text("@\(person)")
-            HStack(spacing: 24) {
-              Button("Accept") { Task { await social.friend(person, add: true) } }
-              Button("Decline", role: .destructive) {
-                Task { await social.friend(person, add: false) }
-              }
-            }
-          }
-          .padding(.vertical, 6)
+          request(from: person)
         }
       }
     }
@@ -99,5 +102,22 @@ struct FriendsView: View {
         }
       }
     }
+  }
+
+  private func request(from person: String) -> some View {
+    VStack(alignment: .leading, spacing: 12) {
+      HStack {
+        Text("@\(person)")
+        Spacer()
+        SafetyMenu(handle: person)
+      }
+      HStack(spacing: 24) {
+        Button("Accept") { Task { await social.friend(person, add: true) } }
+        Button("Decline", role: .destructive) {
+          Task { await social.friend(person, add: false) }
+        }
+      }
+    }
+    .padding(.vertical, 6)
   }
 }
