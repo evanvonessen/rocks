@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 bash scripts/style.sh
+python3 scripts/iphone_test.py
 swift test --package-path Packages/RocksKit -Xswiftc -warnings-as-errors
 
 xcodebuild build -project Rocks.xcodeproj -scheme Rocks -configuration Release \

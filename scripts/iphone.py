@@ -7,9 +7,11 @@ import sys
 devices = json.load(sys.stdin)["devices"]
 candidates = []
 for runtime, phones in devices.items():
-    if ".iOS-" not in runtime:
+    # Device-specific runtimes append a hardware identifier after the OS version.
+    match = re.search(r"\.iOS-(\d+(?:-\d+)*)(?:-|$)", runtime)
+    if not match:
         continue
-    version = tuple(map(int, runtime.split(".iOS-")[1].split("-")))
+    version = tuple(map(int, match[1].split("-")))
     for phone in phones:
         if re.fullmatch(r"iPhone [0-9]+( Pro)?", phone["name"]):
             candidates.append((version, phone["name"], phone["udid"]))
