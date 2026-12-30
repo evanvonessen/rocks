@@ -2,8 +2,8 @@ import SwiftUI
 
 struct AccountSection: View {
   @Environment(AccountStore.self) private var account
-  @State private var showingLogin = false
-  @State private var showingDeletion = false
+  @Binding var showingLogin: Bool
+  @Binding var showingDeletion: Bool
 
   var body: some View {
     Section {
@@ -29,7 +29,5 @@ struct AccountSection: View {
       }
     }
     .disabled(account.busy)
-    .sheet(isPresented: $showingLogin) { AccountForm() }
-    .sheet(isPresented: $showingDeletion) { DeleteAccountView() }
   }
 }
