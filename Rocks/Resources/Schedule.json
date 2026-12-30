@@ -4,6 +4,8 @@
     "headliner": "STS9",
     "openers": [],
     "startsAt": "2027-01-17T04:00:00Z",
+    "doorsAt": "2027-01-17T03:00:00Z",
+    "minimumAge": 18,
     "venue": {
       "name": "The Castro",
       "city": "San Francisco",
@@ -20,6 +22,8 @@
     "headliner": "Rin",
     "openers": [],
     "startsAt": "2027-01-20T04:00:00Z",
+    "doorsAt": "2027-01-20T03:30:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "The Independent",
       "city": "San Francisco",
@@ -36,6 +40,8 @@
     "headliner": "fakemink",
     "openers": [],
     "startsAt": "2027-01-23T04:00:00Z",
+    "doorsAt": "2027-01-23T03:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "Fox Theater",
       "city": "Oakland",
@@ -56,6 +62,8 @@
       "Claybrook b2b Dr. Ushūu"
     ],
     "startsAt": "2027-01-24T02:30:00Z",
+    "doorsAt": "2027-01-24T02:30:00Z",
+    "minimumAge": 18,
     "venue": {
       "name": "Bill Graham Civic Auditorium",
       "city": "San Francisco",
@@ -74,6 +82,8 @@
       "Anthony Green"
     ],
     "startsAt": "2027-01-24T04:00:00Z",
+    "doorsAt": "2027-01-24T03:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "The Castro",
       "city": "San Francisco",
@@ -90,6 +100,8 @@
     "headliner": "FLO",
     "openers": [],
     "startsAt": "2027-01-25T04:00:00Z",
+    "doorsAt": "2027-01-25T03:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "Channel 24",
       "city": "Sacramento",
@@ -106,6 +118,8 @@
     "headliner": "Empress Of",
     "openers": [],
     "startsAt": "2027-02-19T04:00:00Z",
+    "doorsAt": "2027-02-19T03:30:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "The Independent",
       "city": "San Francisco",
@@ -124,6 +138,8 @@
       "Maggie Koerner"
     ],
     "startsAt": "2027-02-20T05:00:00Z",
+    "doorsAt": "2027-02-20T04:30:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "The Independent",
       "city": "San Francisco",
@@ -142,6 +158,8 @@
       "Kyle Dion"
     ],
     "startsAt": "2027-02-21T04:00:00Z",
+    "doorsAt": "2027-02-21T03:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "The Castro",
       "city": "San Francisco",
@@ -158,6 +176,8 @@
     "headliner": "Sylvan Esso",
     "openers": [],
     "startsAt": "2027-02-26T04:00:00Z",
+    "doorsAt": "2027-02-26T03:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "Fox Theater",
       "city": "Oakland",
@@ -174,6 +194,8 @@
     "headliner": "Asaf Avidan",
     "openers": [],
     "startsAt": "2027-02-26T04:00:00Z",
+    "doorsAt": "2027-02-26T03:30:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "The Independent",
       "city": "San Francisco",
@@ -190,6 +212,8 @@
     "headliner": "Caroline Rose",
     "openers": [],
     "startsAt": "2027-02-28T04:00:00Z",
+    "doorsAt": "2027-02-28T03:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "The Castro",
       "city": "San Francisco",
@@ -208,6 +232,8 @@
       "Moody Joody"
     ],
     "startsAt": "2027-03-02T04:00:00Z",
+    "doorsAt": "2027-03-02T03:30:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "The Independent",
       "city": "San Francisco",
@@ -227,6 +253,8 @@
       "Conceal"
     ],
     "startsAt": "2027-03-07T04:00:00Z",
+    "doorsAt": "2027-03-07T03:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "Bill Graham Civic Auditorium",
       "city": "San Francisco",
@@ -245,6 +273,8 @@
       "Dev Lemons"
     ],
     "startsAt": "2027-05-13T03:00:00Z",
+    "doorsAt": "2027-05-13T02:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "Channel 24",
       "city": "Sacramento",
@@ -263,6 +293,8 @@
       "HILLARI"
     ],
     "startsAt": "2027-05-19T03:00:00Z",
+    "doorsAt": "2027-05-19T02:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "Channel 24",
       "city": "Sacramento",
@@ -281,6 +313,8 @@
       "Friendly Fires"
     ],
     "startsAt": "2027-05-20T03:00:00Z",
+    "doorsAt": "2027-05-20T02:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "Channel 24",
       "city": "Sacramento",
@@ -299,6 +333,8 @@
       "Friendly Fires"
     ],
     "startsAt": "2027-05-21T03:00:00Z",
+    "doorsAt": "2027-05-21T02:00:00Z",
+    "minimumAge": 0,
     "venue": {
       "name": "Fox Theater",
       "city": "Oakland",

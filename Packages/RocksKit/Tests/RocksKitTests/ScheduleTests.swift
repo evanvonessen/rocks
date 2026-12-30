@@ -23,7 +23,22 @@ struct ScheduleTests {
     #expect(concert.matches("   "))
     #expect(!concert.matches("Unknown"))
     #expect(concert.officialPage?.host() == "example.org")
+    #expect(concert.minimumAge == nil)
+    #expect(concert.doorsTime == nil)
     #expect(try Schedule.decode(data, after: concert.startsAt).isEmpty)
+  }
+
+  @Test func distinguishesAdmissionFromShowTime() throws {
+    let data = show.replacingOccurrences(
+      of: #""soldOut":false"#,
+      with: #""soldOut":false, "doorsAt":"2027-02-01T03:00:00Z", "minimumAge":18"#)
+    let concert = try #require(Schedule.decode(Data("[\(data)]".utf8), after: .distantPast).first)
+    #expect(concert.minimumAge == 18)
+    let admission = try #require(concert.doorsAt)
+    #expect(concert.startsAt.timeIntervalSince(admission) == 3600)
+    var style = Date.FormatStyle.dateTime.hour().minute()
+    style.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+    #expect(concert.doorsTime == admission.formatted(style))
   }
 
   @Test func rejectsDuplicateIDsAndUnsafeLinks() throws {

@@ -19,6 +19,7 @@ final class ArtistPickerTests: XCTestCase {
     XCTAssertEqual(featured.value as? String, "Portugal. The Man")
     featured.tap()
     XCTAssertTrue(app.staticTexts["With Anthony Green"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["All ages"].exists)
     let image = XCTAttachment(screenshot: app.screenshot())
     image.name = "Lineup"
     image.lifetime = .keepAlways

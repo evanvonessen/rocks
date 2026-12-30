@@ -11,6 +11,7 @@ final class LaunchTests: XCTestCase {
     info.tap()
     let address = app.buttons["Copy address"]
     XCTAssertTrue(address.waitForExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["Ages 18+"].exists)
     XCTAssertEqual(address.value as? String, "429 Castro Street, San Francisco, CA 94114")
     address.tap()
     XCTAssertTrue(app.buttons["Address copied"].waitForExistence(timeout: 5))
