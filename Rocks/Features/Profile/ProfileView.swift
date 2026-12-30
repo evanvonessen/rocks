@@ -4,6 +4,9 @@ import SwiftUI
 struct ProfileView: View {
   @Environment(ShowLibrary.self) private var library
 
+  @Environment(AccountStore.self) private var account
+  @Environment(SocialStore.self) private var social
+
   @State private var showingLogin = false
   @State private var showingDeletion = false
 
@@ -11,6 +14,17 @@ struct ProfileView: View {
     NavigationStack {
       List {
         AccountSection(showingLogin: $showingLogin, showingDeletion: $showingDeletion)
+
+        if account.session != nil {
+          Section {
+            NavigationLink {
+              FriendsView()
+            } label: {
+              Label("Manage friends", systemImage: "person.2")
+            }
+            .badge(social.activity?.incoming.count ?? 0)
+          }
+        }
 
         Section("Your music") {
           artistList(liked: true)
@@ -29,6 +43,7 @@ struct ProfileView: View {
       .scrollContentBackground(.hidden)
       .background(Palette.ink)
       .navigationTitle("Profile")
+      .refreshable { await social.refresh() }
       .sheet(isPresented: $showingLogin) { AccountForm() }
       .sheet(isPresented: $showingDeletion) { DeleteAccountView() }
     }
