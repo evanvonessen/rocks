@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ListenView: View {
   @Environment(ShowLibrary.self) private var library
+  @Environment(SpotifyStore.self) private var spotify
   @State private var previous: String?
 
   var body: some View {
@@ -15,7 +16,16 @@ struct ListenView: View {
               library.decide(current.headliner, like: like)
             }
             .id(current.headliner)
-            MusicLink(artist: current.headliner)
+            if spotify.connected {
+              SpotifyPlayerView(artist: current.headliner)
+                .id(current.headliner)
+            } else {
+              if spotify.client != nil {
+                NavigationLink("Connect Spotify") { SpotifySettings() }
+                  .font(.headline)
+              }
+              MusicLink(artist: current.headliner)
+            }
           }
           .padding(.horizontal, 20)
           .padding(.vertical, 10)
