@@ -15,6 +15,7 @@ struct ConcertDetails: View {
           Divider()
           VStack(alignment: .leading, spacing: 6) {
             Label(show.dateAndTime, systemImage: "calendar")
+            admission
             Label("\(show.venue.name) · \(show.venue.city)", systemImage: "mappin.and.ellipse")
             CopyAddressButton(address: show.venue.address)
           }
@@ -33,6 +34,25 @@ struct ConcertDetails: View {
         }
         ToolbarItem(placement: .topBarTrailing) { SaveShowButton(show: show) }
       }
+    }
+  }
+
+  private var admission: some View {
+    ViewThatFits(in: .horizontal) {
+      HStack(spacing: 14) { entryTerms }
+      VStack(alignment: .leading, spacing: 6) { entryTerms }
+    }
+    .foregroundStyle(Palette.quiet)
+    .font(.subheadline)
+  }
+
+  @ViewBuilder
+  private var entryTerms: some View {
+    if let time = show.doorsTime {
+      Label("Doors at \(time)", systemImage: "door.left.hand.open")
+    }
+    if let age = show.minimumAge, age >= 0 {
+      Text(age == 0 ? "All ages" : "Ages \(age)+")
     }
   }
 
