@@ -16,6 +16,18 @@ struct SpotifySettings: View {
       }
       if spotify.connected {
         Section {
+          if spotify.libraryAllowed {
+            NavigationLink("Browse library") { SpotifyLibraryView() }
+          } else {
+            Button("Allow library browsing") {
+              Task { await spotify.connect(includeLibrary: true) }
+            }
+            .disabled(spotify.connecting)
+          }
+        } footer: {
+          Text("Browse followed artists, playlists, liked songs and recent plays on this device.")
+        }
+        Section {
           Label("Connected", systemImage: "checkmark.circle")
           Button("Disconnect Spotify", role: .destructive) { spotify.disconnect() }
         } footer: {

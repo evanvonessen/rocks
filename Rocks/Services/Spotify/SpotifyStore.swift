@@ -21,8 +21,10 @@ final class SpotifyStore {
     self.authorize = authorize
     #if DEBUG && targetEnvironment(simulator)
       let environment = ProcessInfo.processInfo.environment
-      if environment["ROCKS_TEST_LIBRARY"] != nil && environment["ROCKS_TEST_SPOTIFY"] == "player" {
-        client = SpotifyClient.preview()
+      if environment["ROCKS_TEST_LIBRARY"] != nil, let mode = environment["ROCKS_TEST_SPOTIFY"],
+        mode == "player" || mode == "library"
+      {
+        client = SpotifyClient.preview(includeLibrary: mode == "library")
         sync()
         return
       }

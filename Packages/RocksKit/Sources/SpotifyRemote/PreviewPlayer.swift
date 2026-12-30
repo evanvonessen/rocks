@@ -1,7 +1,7 @@
 #if DEBUG && targetEnvironment(simulator)
   import Foundation
 
-  /// In-memory playback for simulator tests. No network requests or audio output.
+  /// In-memory playback for simulator tests without network requests or audio output.
   actor PreviewPlayer {
     private var started = false
     private var playing = false
@@ -20,10 +20,23 @@
       return (Data(body.utf8), result)
     }
 
-    private func respond(to url: URL) throws -> String {
-      switch url.path {
+    private func catalog(_ path: String) throws -> String {
+      switch path {
+      case "/v1/me/following":
+        return #"{"artists":{"items":[{"id":"0123456789abcdefghijAB","name":"High Water"}]}}"#
+      case "/v1/me/playlists":
+        return #"{"items":[{"id":"0123456789abcdefghijAB","name":"Late Night"}]}"#
+      case "/v1/me/tracks", "/v1/me/player/recently-played":
+        return #"{"items":[{"track":\#(track)}]}"#
       case "/v1/search":
         return #"{"tracks":{"items":[\#(track)]}}"#
+      default:
+        throw URLError(.unsupportedURL)
+      }
+    }
+
+    private func respond(to url: URL) throws -> String {
+      switch url.path {
       case "/v1/me/player":
         guard started else { return "" }
         return """
@@ -40,7 +53,7 @@
         let time = items?.first { $0.name == "position_ms" }
         position = time?.value.flatMap(Int.init) ?? 0
       default:
-        throw URLError(.unsupportedURL)
+        return try catalog(url.path)
       }
       return ""
     }
