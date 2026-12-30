@@ -20,6 +20,7 @@ struct ConcertDetails: View {
           }
           .font(.body.weight(.medium))
           tickets
+          RepostButton(show: show)
         }
         .padding(20)
       }

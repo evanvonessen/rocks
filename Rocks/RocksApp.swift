@@ -4,11 +4,13 @@ import SwiftUI
 struct RocksApp: App {
   @State private var account = AccountStore()
   @State private var library = ShowLibrary()
+  @State private var social = SocialStore()
 
   var body: some Scene {
     WindowGroup {
       RootTabs()
         .task(id: account.session?.token) { await library.connect(account) }
+        .task(id: account.session?.token) { await social.connect(account) }
         .disabled(library.saving)
         .sheet(item: $library.selected) { ConcertDetails(show: $0) }
         .sheet(isPresented: $library.choosingAreas) { AreaPicker() }
@@ -25,6 +27,7 @@ struct RocksApp: App {
         }
         .environment(library)
         .environment(account)
+        .environment(social)
         .preferredColorScheme(.dark)
         .tint(Palette.lime)
     }
