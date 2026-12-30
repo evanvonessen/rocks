@@ -10,9 +10,12 @@ public final class SpotifyClient {
   private var renewal: Task<SpotifySession, Error>?
   private var revision = 0
 
+  /// Whether a local grant exists, even if the next request needs to renew it.
   public var connected: Bool { session != nil }
+  /// Whether this connection may read all four library collections.
   public var includesLibrary: Bool { session?.includesLibrary == true }
 
+  /// Restores an optional grant and saves later renewals through the caller’s store.
   public convenience init(
     clientID: String, session: SpotifySession?, persist: @escaping (SpotifySession?) throws -> Void
   ) {
@@ -31,10 +34,12 @@ public final class SpotifyClient {
     self.persist = persist
   }
 
+  /// Prepares a one-use sign-in, adding library scopes only when requested.
   public func login(includeLibrary: Bool) throws -> SpotifyLogin {
     try SpotifyLogin(clientID: tokens.clientID, includeLibrary: includeLibrary)
   }
 
+  /// Validates the callback and stores the new grant before replacing an existing one.
   public func connect(_ login: SpotifyLogin, callback: URL) async throws {
     let before = revision
     let next = try await tokens.redeem(login, callback: callback)
@@ -44,6 +49,7 @@ public final class SpotifyClient {
     replace(with: next)
   }
 
+  /// Drops local access immediately, even if deleting the saved grant fails.
   public func disconnect() throws {
     replace(with: nil)
     try persist(nil)

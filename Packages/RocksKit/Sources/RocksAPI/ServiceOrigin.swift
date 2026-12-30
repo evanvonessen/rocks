@@ -2,8 +2,10 @@ import Foundation
 
 /// An HTTPS service origin with a loopback exception for local development.
 public struct ServiceOrigin: Sendable {
+  /// The base URL before the client appends a version and resource path.
   public let url: URL
 
+  /// Rejects credentials, queries, fragments and paths other than the root.
   public init?(_ address: String) {
     guard let parts = URLComponents(string: address),
       let host = parts.host, !host.isEmpty,

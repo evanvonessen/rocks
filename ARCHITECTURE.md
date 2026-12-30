@@ -26,8 +26,9 @@ data stay off the Rocks service. The service accepts explicit Rocks choices for 
 ## Changing behavior
 
 Add a regression test that fails for the original problem. Keep the fix and the test together.
-Use Swift documentation comments for caller-visible contracts and short comments for reasons
-a future edit could miss. Follow the [Google Swift style guide](https://google.github.io/swift/)
+Document public APIs with a one-sentence `///` summary. Explain units, privacy boundaries,
+side effects and failure behavior when a name alone cannot describe the contract. Use `//`
+for reasons a future edit could miss. Follow the [Google Swift style guide](https://google.github.io/swift/)
 and [review guidance](https://google.github.io/eng-practices/review/reviewer/looking-for).
 
 Before a release, check frequently changed files for repeated decisions and review unresolved

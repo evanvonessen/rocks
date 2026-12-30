@@ -6,9 +6,13 @@ public struct SpotifyTrack: Decodable, Identifiable, Sendable {
     let name: String
   }
 
+  /// The Spotify identifier used to check that the active device still has this track.
   public let id: String
+  /// The track title as displayed in Spotify.
   public let name: String
+  /// Total playing time in milliseconds.
   public let duration: Int
+  /// Whether the track needs Spotify’s explicit-content label.
   public let explicit: Bool
   private let artists: [Artist]
   private let isPlayable: Bool?
@@ -20,7 +24,9 @@ public struct SpotifyTrack: Decodable, Identifiable, Sendable {
   }
 
   var uri: String { "spotify:track:\(id)" }
+  /// All credited performers in the order supplied by Spotify.
   public var credits: String { artists.map(\.name).joined(separator: ", ") }
+  /// The public Spotify page for opening this recording outside the player.
   public var link: URL? { URL(string: "https://open.spotify.com/track/\(id)") }
 
   func matches(_ artist: String) -> Bool {

@@ -2,6 +2,7 @@
   import Foundation
 
   extension SpotifyClient {
+    /// Supplies deterministic playback and optional library responses for simulator tests.
     public static func preview(includeLibrary: Bool = false) -> SpotifyClient {
       let player = PreviewPlayer()
       let tokens = SpotifyTokens(clientID: "preview") { try await player.send($0) }

@@ -7,6 +7,7 @@ public struct SpotifySession: Codable, Sendable {
   let expires: Date
   let scopes: Set<String>
 
+  /// Requires every optional read scope before exposing the library browser.
   public var includesLibrary: Bool {
     scopes.isSuperset(of: [
       "user-follow-read", "user-library-read", "playlist-read-private",
