@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ArtistCard: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.dynamicTypeSize) private var typeSize
   @Environment(SpotifyStore.self) private var spotify
   @GestureState private var drag: CGFloat = 0
   @State private var exit: CGFloat = 0
@@ -17,13 +18,18 @@ struct ArtistCard: View {
         .rotationEffect(.degrees(reduceMotion ? 0 : (exit + drag) / 28))
         .offset(x: exit + drag)
         .simultaneousGesture(swipe)
-      HStack(spacing: 42) {
+      actions {
         action(like: false)
         action(like: true)
       }
     }
     .disabled(exit != 0)
     .sensoryFeedback(.impact(weight: .light), trigger: exit)
+  }
+
+  private var actions: AnyLayout {
+    typeSize.isAccessibilitySize
+      ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 42))
   }
 
   private var card: some View {
@@ -84,7 +90,9 @@ struct ArtistCard: View {
     } label: {
       Label(like ? "Like" : "Pass", systemImage: like ? "heart.fill" : "xmark")
         .font(.headline)
-        .padding(.horizontal, 22).frame(minHeight: 54)
+        .padding(.horizontal, 22)
+        .padding(.vertical, typeSize.isAccessibilitySize ? 12 : 0)
+        .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil, minHeight: 54)
         .background(like ? Palette.lime : Palette.surface, in: .capsule)
         .foregroundStyle(like ? Palette.ink : .white)
     }

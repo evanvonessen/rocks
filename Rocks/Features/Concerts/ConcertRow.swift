@@ -30,6 +30,7 @@ struct ConcertRow: View {
         } label: {
           Image(systemName: "info.circle")
             .font(.body.weight(.medium))
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .foregroundStyle(Palette.quiet)
             .frame(width: 44, height: 44)
             .contentShape(.rect)

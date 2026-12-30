@@ -9,7 +9,7 @@ struct AreaButton: View {
     } label: {
       HStack(spacing: 5) {
         Image(systemName: "location.fill").font(.caption)
-        Text(label).lineLimit(1).minimumScaleFactor(0.8)
+        Text(label).multilineTextAlignment(.leading)
         Image(systemName: "chevron.down").font(.caption2.weight(.bold))
       }
       .font(.subheadline.weight(.semibold))
